@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet"/></noscript>
+<title>3DダンジョンRPG ― 深淵の迷宮</title>
+<link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="redflash"></div>
+<div id="truebg"><img id="tb-clouds" data-src="assets/trueboss-clouds.jpg" alt="" aria-hidden="true"/><img id="tb-flames" data-src="assets/trueboss-flames.jpg" alt="" aria-hidden="true"/><img id="tb-nebula" data-src="assets/trueboss-nebula.jpg" alt="" aria-hidden="true"/><img id="tb-moon" data-src="assets/trueboss-moon.webp" alt="" aria-hidden="true"/><svg id="tbspace" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="tbgas" cx="38%" cy="32%" r="82%">
+      <stop offset="0%" stop-color="#f6dcab"/><stop offset="34%" stop-color="#dd9e5e"/>
+      <stop offset="62%" stop-color="#9a5f7d"/><stop offset="85%" stop-color="#472a63"/>
+      <stop offset="100%" stop-color="#1a0f2e"/>
+    </radialGradient>
+    <radialGradient id="tbblue" cx="36%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#d6efff"/><stop offset="30%" stop-color="#6fb1e8"/>
+      <stop offset="62%" stop-color="#2c5aa8"/><stop offset="88%" stop-color="#122a5e"/>
+      <stop offset="100%" stop-color="#060d26"/>
+    </radialGradient>
+    <radialGradient id="tbrock" cx="38%" cy="32%" r="82%">
+      <stop offset="0%" stop-color="#ecb98f"/><stop offset="45%" stop-color="#b4653f"/>
+      <stop offset="80%" stop-color="#5e2c20"/><stop offset="100%" stop-color="#200d0c"/>
+    </radialGradient>
+    <clipPath id="tbclipGas"><circle cx="218" cy="148" r="56"/></clipPath>
+  </defs>
+  <!-- 銀河の帯（AI生成の星雲画像に置き換え済み：非表示） -->
+  <g class="tbplanet" transform="rotate(-16 720 405)">
+    <ellipse cx="720" cy="382" rx="780" ry="88" fill="#8fa3ff" opacity=".07"/>
+    <ellipse cx="720" cy="382" rx="700" ry="38" fill="#d5ddff" opacity=".08"/>
+    <ellipse cx="720" cy="382" rx="560" ry="16" fill="#ffffff" opacity=".06"/>
+  </g>
+  <!-- 星屑（JSで敷き詰める） -->
+  <g id="tbstars"></g>
+  <!-- 輝星（十字のきらめき） -->
+  <g fill="#ffffff">
+    <path class="tw" style="animation-duration:3.6s" d="M620 104 L623 117 L636 120 L623 123 L620 136 L617 123 L604 120 L617 117 Z" opacity=".95"/>
+    <path class="tw" style="animation-duration:2.7s; animation-delay:-1.2s" d="M880 458 L882.5 468.5 L893 471 L882.5 473.5 L880 484 L877.5 473.5 L867 471 L877.5 468.5 Z" opacity=".9"/>
+    <path class="tw" style="animation-duration:3.1s; animation-delay:-.6s" d="M418 546 L420.8 557.2 L432 560 L420.8 562.8 L418 574 L415.2 562.8 L404 560 L415.2 557.2 Z" opacity=".9"/>
+    <path class="tw" style="animation-duration:2.9s; animation-delay:-2s" d="M1052 58 L1054 66 L1062 68 L1054 70 L1052 78 L1050 70 L1042 68 L1050 66 Z" opacity=".85"/>
+  </g>
+  <!-- 環のある惑星（左上）：AI生成の星雲＋赤い月に置き換え済みのため非表示 -->
+  <g class="tbplanet" transform="rotate(-16 218 148)">
+    <ellipse cx="218" cy="148" rx="118" ry="27" fill="none" stroke="#dcbc85" stroke-width="11" opacity=".38"/>
+    <ellipse cx="218" cy="148" rx="133" ry="31" fill="none" stroke="#b08d55" stroke-width="3" opacity=".30"/>
+  </g>
+  <circle class="tbplanet" cx="218" cy="148" r="56" fill="url(#tbgas)"/>
+  <g class="tbplanet" clip-path="url(#tbclipGas)">
+    <rect x="162" y="110" width="112" height="9" fill="#fff0d0" opacity=".35"/>
+    <rect x="162" y="127" width="112" height="7" fill="#5e2c50" opacity=".40"/>
+    <rect x="162" y="145" width="112" height="10" fill="#ffe2b0" opacity=".28"/>
+    <rect x="162" y="163" width="112" height="8" fill="#2c1440" opacity=".45"/>
+    <rect x="162" y="176" width="112" height="28" fill="#0a0618" opacity=".38"/>
+  </g>
+  <g class="tbplanet" transform="rotate(-16 218 148)">
+    <path d="M100 148 A118 27 0 0 0 336 148" fill="none" stroke="#e8cc96" stroke-width="11" opacity=".78"/>
+    <path d="M85 148 A133 31 0 0 0 351 148" fill="none" stroke="#caa26a" stroke-width="3" opacity=".5"/>
+  </g>
+  <!-- 青い惑星（右下）と衛星：AI生成画像に置き換え済みのため非表示 -->
+  <g class="tbplanet">
+  <circle cx="1308" cy="484" r="11" fill="#a7b0bf"/>
+  <circle cx="1304" cy="481" r="3" fill="#5c6572" opacity=".6"/>
+  <circle cx="1312" cy="489" r="2.2" fill="#5c6572" opacity=".5"/>
+  <circle cx="1226" cy="566" r="40" fill="url(#tbblue)"/>
+  <ellipse cx="1211" cy="549" rx="17" ry="8" fill="#eaf7ff" opacity=".5" transform="rotate(-24 1211 549)"/>
+  <ellipse cx="1241" cy="585" rx="20" ry="7" fill="#dff2ff" opacity=".32" transform="rotate(-18 1241 585)"/>
+  </g>
+  <!-- 小さな岩石惑星（右寄り中央）：AI生成画像に置き換え済みのため非表示 -->
+  <g class="tbplanet">
+  <circle cx="1010" cy="302" r="17" fill="url(#tbrock)"/>
+  <circle cx="1004" cy="296" r="3.4" fill="#3a1a12" opacity=".5"/>
+  <circle cx="1017" cy="308" r="2.4" fill="#3a1a12" opacity=".45"/>
+  </g>
+</svg></div>
+<div id="healfx"></div>
+<div id="errbox"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="party" id="partyhud"></div>
+  <div id="sidehud">
+    <div id="minimap"><canvas id="mm" width="208" height="208"></canvas></div>
+    <div id="audioui">
+      <div id="playtimer" title="プレイ時間">⏱ <b id="playtime">00:00</b></div>
+      <button id="btn-maptoggle" type="button" aria-pressed="true" title="マップ表示の切り替え（Mキーでも切替）">🗺 マップ</button>
+      <button id="bgmtoggle" type="button">♪ BGM OFF</button>
+      <span id="tracklabel">ダンジョン1</span>
+      <input id="bgmvol" type="range" min="0" max="100" value="55" aria-label="BGM音量"/>
+    </div>
+  </div>
+  <!-- 目的バーはHUDの流れの中（キャラカード＋マップ/BGMボタンの下の段）に置き、ボタン類と重ならないようにする -->
+  <div id="objbar">目的：<b style="color:var(--gold)">ゴールド</b>を稼ぎ <b>魔女モルガナ撃破</b> か <b style="color:#8affc1">出口脱出</b> でクリア　｜　難易度 <b id="diffname" style="color:#ff8f9d">初級</b>　｜　所持金 <span id="gold">0</span> G ／ 財宝 <span id="treasures">0</span> 個 ／ ポーション <span id="potions">3</span> / 30<span id="doomcd" style="display:none; color:#ff5d73;"></span></div>
+</div>
+<div class="fighterfx" id="fighterfx"></div>
+<div id="msglog" role="button" tabindex="0" title="タップで過去のメッセージ履歴を表示" aria-label="メッセージ履歴を表示"></div>
+<div id="msghist" aria-label="メッセージ履歴"></div>
+
+<!-- foes (battle) -->
+<div id="foes"></div>
+<div id="doombig" aria-hidden="true"><div class="dbin"><div class="dblabel">☠ 絶対者 出現まで</div><div class="dbnum">5</div><div class="dbunit">ターン</div></div></div>
+<div id="sparkpop"><div class="bulb">💡</div><div class="stxt"><small>ひらめいた！</small><span id="sparktxt"></span></div></div>
+<div id="cutin"><div class="ctflash"></div><div class="ctband"></div><div class="ct"><div class="ctface" id="cutinface"></div><div class="cttxt"><div class="ctuser" id="cutinuser"></div><div class="ctlabel" id="cutinlabel">― 技 ―</div><div class="ctname" id="cutintxt"></div><div class="ctdesc" id="cutindesc"></div></div></div></div>
+<div id="foeskill"><div class="fsuser" id="foeskilluser"></div><div class="fslabel" id="foeskilllabel">― 敵 の 技 ―</div><div class="fsname" id="foeskillname"></div></div>
+
+<!-- explore controls -->
+<div id="controls">
+  <div class="dpad">
+    <button id="btn-tl" type="button">↩<span class="lbl">左を向く</span></button>
+    <button id="btn-fwd" type="button">↑<span class="lbl">前進</span></button>
+    <button id="btn-tr" type="button">↪<span class="lbl">右を向く</span></button>
+    <button id="btn-wait" type="button">✦<span class="lbl">調べる</span></button>
+    <button id="btn-back" type="button">↓<span class="lbl">後退</span></button>
+    <button id="btn-heal" type="button">✚<span class="lbl">泉/休む</span></button>
+  </div>
+  <div class="actcol">
+    <button id="btn-potion" class="potion" type="button" title="ポーション：最大30個まで所持。使うとHP割合が一番低い仲間に自動で使用され、その仲間の最大HPの50%回復">🧪 ポーション (<b id="potions2">3</b>/30)</button>
+    <button id="btn-status" type="button">📜 パーティ詳細</button>
+  </div>
+</div>
+
+<!-- battle UI -->
+<div id="battleui">
+  <div id="autobar"><button id="btn-auto" type="button" aria-pressed="false">🤖 オート OFF</button></div>
+  <div id="blog" role="button" tabindex="0" title="タップで戦闘ログの履歴を表示" aria-label="戦闘ログ履歴を表示"></div>
+  <div id="bloghist" aria-label="戦闘ログ履歴"></div>
+  <div id="cmdtitle">コマンド？</div>
+  <div id="cmdrow"><div id="cmds"></div></div>
+</div>
+
+<!-- title -->
+<div class="overlay" id="titleov">
+  <div class="panel">
+    <div class="titlecols">
+    <div class="title-left">
+    <div class="titleart" id="titleart"></div>
+    <h1>深淵の<span class="red">迷宮</span></h1>
+    <div class="sub">― ABYSSAL LABYRINTH ―</div>
+    <div class="aboutbox">
+      <div class="aboutttl">このゲームについて</div>
+      <p>通勤時間やスキマ時間を活用して、スマホと生成AIだけで、どこまで本格的なゲームを作り込めるのか――その挑戦から生まれた意欲作です。ぜひプレイして、感想をお聞かせください。</p>
+      <p class="reco">📱 スマートフォンでのプレイ推奨</p>
+      <div class="credits"><span>開発環境 <b>iPhone 17</b></span><span>ゲーム製作AI <b>Muse</b></span><span>音楽製作AI <b>SUNO</b></span></div>
+    </div>
+    <p class="secttl">―― ストーリー ――</p>
+    <p>霧と松明の闇の奥で、亡者どもが獲物を待っている。最深部の<b style="color:var(--blood)">魔女モルガナ</b>を倒すか、<b style="color:#8affc1">出口</b>から脱出すれば生還できる。迷宮の姿は入るたびに変わる。</p>
+    <p style="border:1px solid var(--gold); background:rgba(60,44,8,.35); padding:8px 12px;"><b style="color:var(--gold)">【目的】</b><b style="color:var(--gold)">ゴールド</b>を稼ぎ、<b style="color:#8affc1">出口から脱出</b>するか<b style="color:var(--blood)">ボスを倒して</b>生還すること。<b style="color:var(--gold)">財宝</b>はクリア時に換金される。</p>
+    <p class="secttl">―― マップアイコンの説明 ――</p>
+    <div class="legend">
+      <span><i class="tri"></i>自分</span>
+      <span><i class="dot" style="background:#e63950"></i>敵</span>
+      <span><i class="dot" style="background:#ffd34d; border:2px solid #e63950; box-shadow:0 0 0 1px #ffd34d;"></i>ボス</span>
+      <span><i style="background:#e8c15a"></i>宝箱</span>
+      <span><i class="dot" style="background:#4fc3ff"></i>回復の泉</span>
+      <span><i style="background:#8affc1"></i>出口</span>
+      <span><i class="dot" style="background:#c8ccd8"></i>メタル系</span>
+    </div>
+    <p class="secttl">―― 操作説明 ――</p>
+    <div class="howto" style="margin-top:4px;">
+      <div><b>↑ 前進 / ↓ 後退</b> 1マス移動</div>
+      <div><b>↩ ↪</b> 向きを変える</div>
+      <div><b>ジェスチャー</b> 3D画面を上スワイプで前進、右スワイプで右向き、左スワイプで左向き、下スワイプで後退</div>
+      <div><b>戦闘</b> 敵に触れると開始</div>
+      <div><b>対象選択</b> 攻撃・単体技のあと狙う敵を選べる（敵を直接タップでも可）</div>
+      <div><b>オート戦闘</b> 戦闘画面のボタンでON/OFF。一番強い技を自動で使う（敵3体以上は全体技を優先）。もう一度押せばいつでも手動に戻せる</div>
+      <div><b>ポーション</b> 最大30個まで所持。使うとHP割合が一番低い仲間に自動で使われ、その仲間の最大HPの50%回復</div>
+      <div><b>閃き</b> 技は最大6個まで</div>
+      <div><b>宝箱</b> 15ターンで別の場所に復活</div>
+      <div><b>泉</b> 回復は1回だけ</div>
+      <div><b>マップ</b> 🗺ボタンか Mキーで切替</div>
+      <div><b>ステータス</b> キャラをタップ</div>
+      <div><b>メッセージ履歴</b> 探索中の1行メッセージをタップ</div>
+      <div><b>キー</b> WASD / 矢印 / Q・E / M</div>
+    </div>
+    <div class="tips">
+      <div class="tipsttl">⚔ 攻略のポイント</div>
+      <p>ジョブごとに異なる特性を駆使して、ダンジョンを攻略しよう。</p>
+      <p>攻略の鍵は「閃き」。戦いの中で、新たな技をひらめくことがある。</p>
+      <p>時には伝説の技や、威力が桁違いな「壊れ技」を覚えることも――。</p>
+    </div>
+    <p style="text-align:center; color:#ff8f9d; font-weight:700;">―― 難易度を選べ ――</p>
+    <div id="diffgrid"></div>
+    </div>
+    <div class="title-right">
+    <p style="text-align:center; color:var(--gold); font-weight:700;">―― パーティにする3人を選べ ――</p>
+    <div id="jobgrid"></div>
+    <div id="selinfo">あと3人 選んでください</div>
+    <button class="bigbtn" id="btn-reroll" type="button" style="background:linear-gradient(180deg,#3a2c14,#241a08); font-size:13px; padding:8px; margin-top:4px;">🎲 名前と見た目を振り直す</button>
+    <div id="debugunlock" style="display:none;" aria-hidden="true">
+    <label class="debugbox" for="debugmode"><input type="checkbox" id="debugmode"><span style="margin:0;"><b>デバッグモード</b><span>最大レベル ／ ポーション30個 ／ 伝説・壊れ技を習得済み ／ 絶対者のカウントダウン（15ターン）から開始</span></span></label>
+    <label class="debugbox tbbox" id="truebossbox" for="truebossdebug"><input type="checkbox" id="truebossdebug"><span style="margin:0;"><b>真ボスと戦う（デバッグ）</b><span>インフェルノ専用 ／ チェックして開始すると、最大レベル・ポーション30個・伝説＆壊れ技の状態で真ボス戦に直行する</span></span></label>
+    </div>
+    <button class="bigbtn" id="btn-start" type="button" disabled>▶ 迷宮に潜る</button>
+    </div>
+    </div>
+    <div class="rankbox" id="ranking-title"></div>
+    <div id="lastrec" style="display:none;"></div>
+    <p class="secttl">―― ゲーム画面 ――</p>
+    <div class="shots">
+      <figure><img src="assets/shot-dungeon.jpg" alt="ダンジョン探索画面"><figcaption><b>探索</b>　松明の明かりを頼りに、入るたび姿の変わる迷宮を進む</figcaption></figure>
+      <figure><img src="assets/shot-battle.jpg" alt="戦闘画面"><figcaption><b>戦闘</b>　コマンドを選んで、迫る亡者どもと戦う</figcaption></figure>
+      <figure><img src="assets/shot-skill.jpg" alt="技のカットイン画面"><figcaption><b>閃き</b>　新たな技をひらめき、絶体絶命の戦況を覆す</figcaption></figure>
+      <figure class="teaser"><img src="assets/shot-trueboss-space.jpg" alt="星雲と赤い月を背に、終焉神と戦う戦闘画面"><figcaption><b>？？？</b>　深淵の最奥には、まだ何かが眠っている……</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<!-- status -->
+<div class="overlay" id="statusov" style="display:none;">
+  <div class="panel">
+    <button id="btn-status-close-top" type="button" aria-label="ステータス画面を閉じる">✕ 閉じる</button>
+    <h1 style="font-size:24px;">パーティ詳細</h1>
+    <div id="statusbody"></div>
+    <button class="bigbtn" id="btn-status-close" type="button">閉じる</button>
+  </div>
+</div>
+
+<!-- exit confirm -->
+<div class="overlay" id="exitov" style="display:none; z-index:45;">
+  <div class="panel">
+    <h1 style="font-size:24px;">出口にたどり着いた</h1>
+    <p>かすかな外の光と、地上の風の匂いがする。このまま脱出すれば<b style="color:#8affc1">生還クリア</b>となる。だが魔女モルガナはまだ迷宮の奥で笑っている…。</p>
+    <button class="bigbtn" id="btn-escape" type="button">🌅 脱出して生還する</button>
+    <button class="bigbtn" id="btn-stay" type="button" style="background:linear-gradient(180deg,#3a3444,#1c1826); margin-top:8px;">⚔ まだ探索を続ける</button>
+  </div>
+</div>
+
+<!-- heal confirm -->
+<div class="overlay" id="healov" style="display:none; z-index:45;">
+  <div class="panel">
+    <h1 style="font-size:24px; color:#aee6ff;">回復の泉</h1>
+    <p>蒼く光る泉の水が、傷を癒してくれそうだ。ただしこの泉の力は<b style="color:#ff8f9d">一度きり</b>――飲めば泉は枯れてしまう。今、回復しますか？</p>
+    <button class="bigbtn" id="btn-heal-yes" type="button" style="background:linear-gradient(180deg,#1d6fb8,#0f3d68);">💧 回復する（パーティ全回復）</button>
+    <button class="bigbtn" id="btn-heal-no" type="button" style="background:linear-gradient(180deg,#3a3444,#1c1826); margin-top:8px;">✋ 今は使わない（温存する）</button>
+  </div>
+</div>
+
+<!-- end -->
+<div class="overlay" id="endov" style="display:none;">
+  <div class="panel">
+    <div class="titleart" id="endart"></div>
+    <h1 id="endtitle">―</h1>
+    <p id="endtext"></p>
+    <div id="rankin-msg"></div>
+    <div class="rankbox" id="ranking-end" style="display:none;"></div>
+    <button class="bigbtn" id="btn-again" type="button">もう一度挑む</button>
+  </div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>
